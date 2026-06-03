@@ -50,6 +50,14 @@ app.get("/musica/lst", async (req, res) => {
   res.render("musica/lst", {musicas});
 });
 
+//Excluir
+
+app.get('/musica/del/:id', async (req, res) => {
+   const musica = await Musica.findByIdAndDelete(req.params.id)
+   res.redirect("/musica/lst")
+
+})
+
 app.get("/musica/add", (req, res) => {
   res.render("musica/add");
 });
