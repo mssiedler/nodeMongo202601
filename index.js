@@ -43,6 +43,24 @@ app.post("/genero/add", async (req, res) => {
   res.render("genero/addok");
 });
 
+//Edição
+
+app.get('/genero/edt/:id', async (req, res) => {
+
+const genero = await Genero.findById(req.params.id)
+
+res.render("genero/edt", {genero})
+
+})
+app.post('/genero/edt/:id', async (req, res) => {
+
+const genero = await Genero.findByIdAndUpdate(req.params.id, req.body)
+
+res.render("genero/edtok")
+
+})
+
+
 //Rotas de música
 
 app.get("/musica/lst", async (req, res) => {
